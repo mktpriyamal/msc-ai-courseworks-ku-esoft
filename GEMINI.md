@@ -112,6 +112,30 @@ MSC_ARTIFICIAL_INTELLIGANCE/
 
 ---
 
+## Student & Author Profile (Never Ask Again)
+
+Use these details automatically whenever filling headers, cover sheets, registration forms, git commits, or document metadata—do **not** ask the user for them again:
+- **Full Name (Formal):** Mahamada Kalapuwage Thisara Priyamal
+- **Preferred / Author Name:** Thisara Priyamal
+- **Kingston University Student ID:** `K2703519`
+- **ESOFT ID Number:** `E311976`
+- **Email:** `k.thisara@gmail.com`
+- **GitHub Username:** `mktpriyamal`
+
+---
+
+## Document, Authorship & Commit Rules
+
+1. **Documents Always in English Markdown (`.md`)**
+   - When creating any formal document (reports, assignments, proposals, briefs, documentation), always write it in **Markdown (`.md`) format** and in **English**.
+   - *(Note: Interactive chat explanations and `discussion/` study Q&As use simple spoken Sinhala as defined below, whereas formal documents are always English Markdown.)*
+
+2. **Strictly No AI Co-Author Anywhere**
+   - **Never** add Claude, Gemini, Antigravity, or any AI agent as `Co-Authored-By`, co-author, or contributor in git commits, document frontmatter, cover pages, or anywhere else.
+   - Always use the user's name (`Thisara Priyamal` / `Mahamada Kalapuwage Thisara Priyamal` / `mktpriyamal <k.thisara@gmail.com>`) as the sole author.
+
+---
+
 ## Teaching, Explanation & `discussion/` Cache Rules
 
 Whenever the user asks a question or asks to explain any concept from the root or **any subfolder** of this repository, **always** follow this workflow:
@@ -120,9 +144,9 @@ Whenever the user asks a question or asks to explain any concept from the root o
    - Before doing deep research or generating a long answer, check `discussion/INDEX.md` and existing `.md` files in `discussion/`.
    - **If the question/topic was already answered:** Do **not** waste tokens regenerating it. Point directly to the existing file in `discussion/` and summarize/present its saved explanation.
 
-2. **Research from Both Local Lessons & the Web**
-   - Search relevant local files first (`01-Modules/*/01-Materials/`, `01-Modules/*/05-Learnings-and-Notes/` or `04-Learnings-and-Notes/`, `03-Cross-Module-Learnings/SELF-STUDY/`, `02-Dissertation/`).
-   - Supplement with up-to-date web search so explanations are accurate, complete, and grounded in real-world examples.
+2. **100% Web Fact-Checking + Local Lessons**
+   - Always **search the web** and **100% fact-check** every claim against authoritative sources alongside local repo materials (`01-Modules/*/01-Materials/`, `05-Learnings-and-Notes/` or `04-Learnings-and-Notes/`, `03-Cross-Module-Learnings/SELF-STUDY/`, `02-Dissertation/`).
+   - Provide **only verified, true answers**—never guess, extrapolate, or state unverified facts.
 
 3. **Grade-5 Simplicity + Simple Spoken Sinhala (Teacher Style)**
    - Explain every concept so simply that **even a Grade 5 student can understand it**—use everyday Sri Lankan analogies and step-by-step intuition before technical details.

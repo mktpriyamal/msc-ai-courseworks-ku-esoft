@@ -19,3 +19,9 @@ When working inside this subfolder (even if opened as the workspace root in Clau
 - **Style:** Explain so simply that a **Grade 5 student** can understand, using **simple spoken Sinhala (සරල කතා කරන සිංහලෙන්)** like a teacher talking to a student (keep key English technical terms in parentheses).
 - **Visuals:** Always include clear **Mermaid diagrams** and relevant **images** (from repo `images/` or generated visuals).
 - **Save Q&As:** Save every new question & answer to `../../discussion/YYYY-MM-DD_<topic-slug>.md` and update `../../discussion/INDEX.md`.
+
+## Student Profile, Documents & Fact-Checking
+- **Student Details (Never Ask Again):** Mahamada Kalapuwage Thisara Priyamal (`Thisara Priyamal`) | KU ID: `K2703519` | ESOFT ID: `E311976` | Email: `k.thisara@gmail.com` | GitHub: `mktpriyamal`
+- **Documents:** Always create formal documents in **Markdown (`.md`) format** and in **English**.
+- **No AI Co-Author:** Never put any AI agent as `Co-Authored-By` or co-author in documents, commits, or metadata—use `Thisara Priyamal` only.
+- **100% Fact-Check:** Always search the web and 100% fact-check before answering; provide only verified, true answers.
