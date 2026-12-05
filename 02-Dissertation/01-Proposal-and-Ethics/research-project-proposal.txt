@@ -1,0 +1,64 @@
+Individual project definition and research proposal
+Due Tomorrow by 23:59 Points 100 Submitting a file upload File types doc and docx Available 17 Nov at 0:00 - 5 Dec at 23:59
+The Project Proposal is between 3000 - 4000 words in length.  It comprises:
+
+Abstract
+Introduction and Background – what stakeholders and topics concerned? What problem will you address? Why is the project important? What are the benefits to the stakeholders? How does it relate to previous work and existing knowledge? 
+Aims and objectives - What will the project deliver? Are there intermediate or enabling deliverables?
+Literature review
+Technologies and Resources - list the major resources required. What technologies are you going to use? Where will your data come from?
+Method and Workplan – How will you use the technologies and resources to achieve your aims? Show the major phases of the project, milestones and deliverables. Consider major contingencies. Generate a schedule using a Gantt chart or similar form and analyse risks. 
+Discussion regarding Ethics aspects, as well as legal, data protection and safety aspects relating to the project.
+ 
+
+Criteria
+Introduction (Motivation, Background, Context & Research Problem, 10%)  
+Is motivation and background explained?   Is the research problem stated, and set in context?   
+
+Aims and Objectives (Suitability & SMARTness, 10%)  
+Are aims and objectives suitable for the MSc Programme? Are the objectives SMART?  please see this site for SMART objectives explanation [https://www.projectsmart.co.uk/smart-goals.phpLinks to an external site.]: S - specific, significant, stretching. M - measurable, meaningful, motivational. A - agreed upon, attainable, achievable, acceptable, action-oriented.  R - realistic, relevant, reasonable, rewarding, results-oriented.  T - time-based, time-bound, timely, tangible, trackable. 
+
+Initial Literature Review (Review, References, 30%)  
+Is reviewed literature relevant to the project?  Is reviewed literature up-to-date? Is topic sufficiently covered?  Is there sufficient discussion and critical analysis? Is referencing style and usage correct? Are important, key references identified? Are used references of suitable type (i.e. not only online resources)?
+
+Ethics and Legal Relevance & Progress (10%) 
+If applicable: have initially raised ethics and legal issues been addressed? Are there any additional ethics and legal issues?   
+
+Technologies & Resources (Relevance, Alternatives, 10%)  
+Are relevant technologies and resources stated? Are reasons for decisions given? Are alternatives discussed?   
+
+Research Method & Work Plan (10%)  
+Is the research method appropriate, feasible and complete? Is a basic diagrammatic work plan provided, containing timeline and milestones/deliverables?   
+
+Overall Content and Presentation (20%)  
+Language (Spelling, Grammar, Style) - Are spellings and use of grammar correct? Is writing style clear and concise?    Are phrasing and sentence lengths appropriate?   
+Scope (Breadth and Depth of the Report, Technical Accuracy)- How broad is the overall scope of the report? How in-depth is the report content? How technically accurate is the report?   
+Logical Coherence (Clarity of Expression and Explanations) - How clear is the overall exposition? How well are complex facts explained?   
+Adherence to Formatting Instructions - Is title page, font and line spacing correct? Is table of contents created automatically?    
+Quality of Diagrams - Is aspect-ratio respected if copied from third-party image? Diagram readable, not blurred?   
+Rubric
+Individual project definition and research proposal (4)
+Individual project definition and research proposal (4)
+Criteria	Ratings	Pts
+This criterion is linked to a learning outcomeIntroduction (Motivation, Background, Context & Research Problem, 10%)
+Is motivation and background explained? Is the research problem stated, and set in context?
+10 pts
+This criterion is linked to a learning outcomeAims and Objectives (Suitability & SMARTness, 10%)
+Are aims and objectives suitable for the MSc Programme? Are the objectives SMART? [https://www.projectsmart.co.uk/smart-goals.phpLinks to an external site.]. S - specific, significant, stretching. M - measurable, meaningful, motivational. A - agreed upon, attainable, achievable, acceptable, action-oriented. R - realistic, relevant, reasonable, rewarding, results-oriented. T - time-based, time-bound, timely, tangible, trackable.
+10 pts
+This criterion is linked to a learning outcomeInitial Literature Review (Review, References, 30%)
+Is reviewed literature relevant to the project? Is reviewed literature up-to-date? Is topic sufficiently covered? Is there sufficient discussion and critical analysis? Is referencing style and usage correct? Are important, key references identified? Are used references of suitable type (i.e. not only online resources)?
+30 pts
+This criterion is linked to a learning outcomeEthics Relevance & Progress (10%)
+If applicable: have initially raised ethics issues been addressed? Are there any additional ethics issues?
+10 pts
+This criterion is linked to a learning outcomeTechnologies & Resources (Relevance, Alternatives, 10%)
+Are relevant technologies and resources stated? Are reasons for decisions given? Are alternatives discussed?
+10 pts
+This criterion is linked to a learning outcomeResearch Method & Work Plan (10%)
+Is the research method appropriate, feasible and complete? Is a basic diagrammatic work plan provided, containing timeline and milestones/deliverables?
+10 pts
+This criterion is linked to a learning outcomeOverall Content and Presentation (20%)
+Language (Spelling, Grammar, Style) - Are spellings and use of grammar correct? Is writing style clear and
+20 pts
+Total points: 100
