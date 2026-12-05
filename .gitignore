@@ -120,9 +120,4 @@ credentials.json
 .claude/
 .agents/
 .playwright-mcp/
-
-# ==========================================
-# 8. LARGE PDFs (> 10 MB)
-# ==========================================
-01-Modules/09-Wireless-Communication-and-Network/01-Materials/6th Ed Computer Networks by Andrew S. Tanenbaum, Nick Feamster, David J. Wetherall (z-lib.org).pdf
 **/06-Recordings/

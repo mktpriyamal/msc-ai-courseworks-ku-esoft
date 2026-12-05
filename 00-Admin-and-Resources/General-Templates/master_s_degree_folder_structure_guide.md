@@ -7,44 +7,61 @@ A clean, scalable directory architecture for your **MSc in Artificial Intelligen
 ## Root Directory Architecture
 
 ```text
-MSc-Artificial-Intelligence/
+MSC_ARTIFICIAL_INTELLIGANCE/
 ├── .gitignore
-├── README.md
+├── readme.md
 ├── 00-Admin-and-Resources/
-│   ├── Syllabus-and-Handbooks/
+│   ├── Syllabus-and-Handbooks/         # Program handbooks, module descriptors
 │   ├── Academic-Calendar/
-│   └── General-Templates/              # IEEE/APA LaTeX templates, cover sheets
+│   ├── General-Templates/              # Project registration forms, structure & gitignore guides
+│   └── Admin-and-Receipts/             # Payment receipts, raw archives (Git-ignored)
 ├── 01-Modules/
-│   ├── 01-Applied-Data-Programming/
+│   ├── 01-Applied-Data-Programming/    # CI7340
 │   │   ├── 01-Materials/               # Lecture slides, reading lists, datasets
 │   │   ├── 02-Recordings/              # Recorded lectures & lab sessions (Git-ignored)
 │   │   ├── 03-Labs-and-Code/           # Jupyter notebooks, Python scripts
 │   │   ├── 04-Assignments/
-│   │   │   ├── 01-CW1-Data-Pipeline/
-│   │   │   │   ├── Brief-and-Rubric/
-│   │   │   │   ├── Work-In-Progress/
-│   │   │   │   └── Final-Submission/
-│   │   │   └── 02-CW2-Analysis/
-│   │   └── 05-Learnings-and-Notes/     # Markdown summaries, flashcards, exam prep
-│   ├── 02-AI-Ethics-and-Regulation/
+│   │   │   └── 01-CW1-Group-Assignment/
+│   │   │       ├── Brief-and-Rubric/
+│   │   │       ├── Work-In-Progress/
+│   │   │       └── Final-Submission/
+│   │   └── 05-Learnings-and-Notes/     # Markdown summaries, study notes
+│   ├── 02-Ethics-and-Regulation-of-AI/ # CI7522
 │   │   ├── 01-Materials/
-│   │   ├── 02-Recordings/
+│   │   ├── 02-Recordings/              # Git-ignored
 │   │   ├── 03-Assignments/
 │   │   │   └── 01-Group-Presentation/  # Slide decks, speaker scripts, references
 │   │   └── 04-Learnings-and-Notes/
-│   └── 03-[Next-Module-Name]/
-├── 02-Dissertation/
-│   ├── 01-Proposal-and-Ethics/         # Research proposal, ethics approval forms
+│   ├── 03-Big-Data-and-Data-Mining/    # CI7524
+│   │   ├── 01-Materials/
+│   │   ├── 02-Recordings/              # Git-ignored
+│   │   ├── 03-Labs-and-Code/
+│   │   ├── 04-Assignments/
+│   │   │   └── 01-CW1/
+│   │   │       ├── Brief-and-Rubric/
+│   │   │       ├── Work-In-Progress/
+│   │   │       └── Final-Submission/
+│   │   └── 05-Learnings-and-Notes/
+│   └── 04-Data-Analytics-and-Data-Visualization/ # CI7330
+│       ├── 01-Materials/
+│       ├── 02-Recordings/              # Git-ignored
+│       ├── 03-Labs-and-Code/
+│       ├── 04-Assignments/
+│       └── 05-Learnings-and-Notes/
+├── 02-Dissertation/                    # CI7000
+│   ├── 01-Proposal-and-Ethics/         # Research proposal, registration forms
 │   ├── 02-Literature-Review/
 │   │   ├── Papers-PDF/
 │   │   └── Synthesis-Matrix/
 │   ├── 03-Implementation/              # Core dissertation codebase & experiments
 │   ├── 04-Data-and-Evaluations/        # Benchmarks, logs, test results
-│   └── 05-Thesis-Drafts/               # Versioned chapters & final manuscript
+│   ├── 05-Thesis-Drafts/               # Versioned chapters & final manuscript
+│   └── 06-Recordings/                  # Topic selection & supervisor meetings (Git-ignored)
 └── 03-Cross-Module-Learnings/
     ├── Math-and-Stats-Foundations/
     ├── Research-Methodology/
-    └── Prompts-and-AI-Workflows/
+    ├── Prompts-and-AI-Workflows/
+    └── SELF-STUDY/                     # NumPy, Pandas, Matplotlib, Seaborn, GeoPandas
 ```
 
 ---
