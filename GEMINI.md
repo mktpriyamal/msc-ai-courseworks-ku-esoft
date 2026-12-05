@@ -109,3 +109,29 @@ MSC_ARTIFICIAL_INTELLIGANCE/
 - **Mounted Drive Ownership:** This workspace resides on `/mnt/D/`. If Git reports `detected dubious ownership`, run Git with `-c safe.directory='*'` or configure `safe.directory`.
 - **Embedded Repository:** `01-Modules/01-Applied-Data-Programming/04-Assignments/01-CW1-Group-Assignment/Work-In-Progress/ADP-CW01-Group-17` has its own `.git` directory. Manage commits inside that folder directly when working on CW1 Group 17 code.
 - **Jupyter Environment:** `01-Modules/01-Applied-Data-Programming/03-Labs-and-Code/notebook.sh` activates `myenv/bin/activate` and launches `jupyter notebook`.
+
+---
+
+## Teaching, Explanation & `discussion/` Cache Rules
+
+Whenever the user asks a question or asks to explain any concept from the root or **any subfolder** of this repository, **always** follow this workflow:
+
+1. **Check `discussion/` Cache First (Save Tokens)**
+   - Before doing deep research or generating a long answer, check `discussion/INDEX.md` and existing `.md` files in `discussion/`.
+   - **If the question/topic was already answered:** Do **not** waste tokens regenerating it. Point directly to the existing file in `discussion/` and summarize/present its saved explanation.
+
+2. **Research from Both Local Lessons & the Web**
+   - Search relevant local files first (`01-Modules/*/01-Materials/`, `01-Modules/*/05-Learnings-and-Notes/` or `04-Learnings-and-Notes/`, `03-Cross-Module-Learnings/SELF-STUDY/`, `02-Dissertation/`).
+   - Supplement with up-to-date web search so explanations are accurate, complete, and grounded in real-world examples.
+
+3. **Grade-5 Simplicity + Simple Spoken Sinhala (Teacher Style)**
+   - Explain every concept so simply that **even a Grade 5 student can understand it**—use everyday Sri Lankan analogies and step-by-step intuition before technical details.
+   - Write explanations in **simple, natural spoken Sinhala (සරල කතා කරන සිංහලෙන්)** in a warm, encouraging tone—just like a good teacher talking to a student. Keep key English technical terms in parentheses so the student learns the exact academic/industry terminology too.
+
+4. **Always Include Diagrams & Visuals**
+   - Use **Mermaid diagrams** (`flowchart`, `sequenceDiagram`, `mindmap`, etc.) to visualize processes, architectures, and relationships.
+   - Reference or embed relevant **images** from the repository (e.g., `images/*.png` inside `learnings/` or `SELF-STUDY/`) or generate helpful diagrams/visuals whenever they make the explanation clearer.
+
+5. **Save New Q&As into `discussion/`**
+   - For every newly answered question (from root or any subfolder), save the full Q&A into `discussion/YYYY-MM-DD_<topic-slug>.md` (include the question, simple Sinhala teacher-style explanation, Mermaid diagrams/image links, and source references).
+   - Add a new row to `discussion/INDEX.md` so future questions on the same topic can reuse it immediately.

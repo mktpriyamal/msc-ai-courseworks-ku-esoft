@@ -10,3 +10,10 @@ Each module separates `01-Materials/`, `02-Recordings/` (git-ignored), `03-Labs-
 - Keep materials, recordings (`02-Recordings/` / `06-Recordings/`), code, assignments (`Brief-and-Rubric/`, `Work-In-Progress/`, `Final-Submission/`), and Markdown notes strictly separated.
 - **Never commit/push** recordings, `*.csv`, `*.zip`, `*.gz`, `*.gzip`, `.venv/`, or PDFs > 10 MB.
 - Use `YYYY-MM-DD_` prefixes for dated lectures, recordings, and meeting notes.
+
+## Teaching, Spoken Sinhala & `discussion/` Rules
+- **Check `../discussion/INDEX.md` first:** If the question was already answered, show the saved file in `../discussion/` instead of regenerating it (save tokens).
+- **Sources:** Gather facts from both local lessons/materials in this repo and the web.
+- **Style:** Explain so simply that a **Grade 5 student** can understand, using **simple spoken Sinhala (සරල කතා කරන සිංහලෙන්)** like a teacher talking to a student (keep key English technical terms in parentheses).
+- **Visuals:** Always include clear **Mermaid diagrams** and relevant **images** (from repo `images/` or generated visuals).
+- **Save Q&As:** Save every new question & answer to `../discussion/YYYY-MM-DD_<topic-slug>.md` and update `../discussion/INDEX.md`.
