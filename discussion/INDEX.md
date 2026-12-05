@@ -6,4 +6,4 @@ All questions asked anywhere in this repository (root or subfolders) and their s
 
 | Date | Topic / Question | Module / Context | File |
 | :--- | :--- | :--- | :--- |
-| — | *(No discussions saved yet)* | — | — |
+| 2026-12-05 | Revised project proposal එකේ ගැටලු (review) | CI7000 Dissertation – Proposal | [2026-12-05_revised-proposal-review-issues.md](2026-12-05_revised-proposal-review-issues.md) |
