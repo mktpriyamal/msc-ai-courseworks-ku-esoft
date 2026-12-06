@@ -1,266 +1,369 @@
 | | |
 |---|---|
-| **Project title** | A Constraint-Aware Multi-Agent AI System for Omnichannel Social Commerce: Cross-Channel Customer Matching, Profit-Safe Offer Learning and Deterministic Guardrails across Facebook, WhatsApp and Email |
-| **Student** | Thisara Priyamal |
-| **Student ID** | K2703519 |
-| **Programme** | MSc in Artificial Intelligence, Kingston University (delivered at ESOFT Metro Campus) |
-| **Module** | Individual Project: Project Definition and Research Proposal |
+| **Project title** | A Constraint-Aware Multi-Agent AI System for Omnichannel Social Commerce: Cross-Channel Customer Matching, Delay-Aware Profit-Safe Offer Learning (SafeCOD-TS) and Deterministic Guardrails (SV-Guard) across Facebook, WhatsApp and Email |
+| **Student** | Mahamada Kalapuwage Thisara Priyamal |
+| **Kingston University ID** | K2703519 |
+| **ESOFT ID** | E311976 |
+| **Programme** | MSc in Artificial Intelligence, Kingston University London (delivered at ESOFT Metro Campus) |
+| **Module** | CI7000 Individual Project: Project Definition and Research Proposal |
 | **Supervisor** | Dr. Lochandaka Ranathunga |
-| **Submission date** | *[insert]* |
-| **Word count** | *[insert after final edit; target 3,000–4,000, excluding title page, contents and references]* |
-
-**Table of Contents**
-
-*[Insert an automatic table of contents in Word: References → Table of Contents.]*
+| **Submission date** | 05 December 2026 |
+| **Project period** | 07 December 2026 – 20 August 2027 (final submission: 3rd week of August 2027) |
+| **Word count** | ~3,920 words (excluding title page, contents, diagrams and references; target 3,000–4,000) |
 
 ---
 
 # Abstract
 
-Most Sri Lankan micro, small and medium-sized enterprises (MSMEs) sell through Facebook posts, WhatsApp chats and occasional emails rather than websites, and this work is still largely manual. Sellers answer repeated "price?" comments by hand, lose track of buyers who move from public posts to private chats, and give discounts without considering unit margin or Cash-on-Delivery (COD) returns. Off-the-shelf AI tools work in silos, and unconstrained large language model (LLM) chatbots can invent prices or promise unavailable stock.
+Most Sri Lankan micro, small and medium-sized enterprises (MSMEs) sell through Facebook posts, WhatsApp chats and follow-up emails rather than static storefronts, handling interactions manually. Sellers lose leads during "price?" comment bursts, lose buyer context across channels, and issue flat discounts without accounting for unit margins or Cash-on-Delivery (COD) Return-to-Origin (RTO) losses. Existing marketing tools operate in silos, while unconstrained large language model (LLM) chatbots risk fabricating prices or promising unavailable stock—creating legal exposure under Sri Lanka's Consumer Affairs Authority Act No. 9 of 2003.
 
-This project will design, build and evaluate a constraint-aware multi-agent system that links a buyer's Facebook, WhatsApp and email touchpoints, learns which discount to offer with contextual bandits trained on a delivery-risk-adjusted profit reward, and checks every outgoing message against live price, stock and margin rules. The core contribution is the combination of three components: real-time identity resolution, profit-safe offer learning and deterministic guardrails. Campaign generation and product recommendation are supporting components. The system will be evaluated in a calibrated buyer simulator, by human rating of conversation quality and, subject to ethics approval, in a two-week pilot on modo.lk, a Sri Lankan e-commerce store owned by the author, which begins in human-approved Shadow Mode.
+This project designs, implements and evaluates a constraint-aware multi-agent AI system in LangGraph that unifies buyer identities across Facebook, WhatsApp and email, personalises offers under delayed COD outcomes, and deterministically verifies outbound messages. Beyond system integration, it contributes two algorithmic adaptations: (1) SafeCOD-TS, a factorised, delay-aware contextual Thompson Sampling design decoupling immediate conversion from delayed COD delivery via a delay-inflated Lower Confidence Bound (LCB) safety mask; and (2) SV-Guard, a structured-verification and bounded-repair guardrail with verified multilingual template fallback enforcing zero violations for all parser-extracted commercial claims by design, while empirically measuring parser recall, false blocks and latency. Evaluation spans component benchmarks, dual-variant simulators, blinded trilingual human ratings and—post-ethics approval—a two-week Shadow-to-Live pilot on `modo.lk`, owned by the author.
 
----
+# Glossary of Terms
 
-# 1. Introduction and Background
+ACID – Atomicity, Consistency, Isolation, Durability (database transaction guarantees)
 
-## 1.1 Motivation and Context
+CAA – Consumer Affairs Authority (Sri Lanka)
 
-In Sri Lanka, DataReportal (2026) estimates 9.93 million social media user identities, or 42.5% of the population. A survey of 1,026 Sri Lankan MSMEs found that 83% of online MSMEs said Facebook apps helped them adapt during COVID-19, and 30% used WhatsApp to market to customers (DAI, 2022). The World Bank (2021) found that social-commerce enterprises are disproportionately youth- and female-led, and that platform disruptions caused revenue drops of about 40%. In addition, 52% of Sri Lankan online shoppers prefer COD (Daily Mirror, 2025). A typical purchase therefore runs from a Facebook comment, to a WhatsApp negotiation, to a COD order, and almost every step is handled manually.
+COD – Cash on Delivery
 
-## 1.2 Research Problem
+COI – Conflict of Interest
 
-Manual, multi-platform selling causes four problems. First, **leads are lost**: slow replies to bursts of comments send buyers to competitors. Second, **the customer journey is fragmented**: existing schedulers, email tools and auto-responders cannot link a commenter to their later WhatsApp chat or email reply, so context is lost. Third, **discounting is guesswork**: sellers give flat discounts without knowing which incentive works for which buyer, and without accounting for COD cancellations and returns. Fourth, **unconstrained LLM chatbots are commercially risky**: they can hallucinate prices or agree to unauthorised discounts. In *Moffatt v. Air Canada* (2024), a tribunal held a company liable for a policy invented by its chatbot. Buyers also write in code-mixed Sinhala–English ("Singlish"), which rule-based bots handle poorly. This project covers English, Sinhala and Singlish text. Tamil, screenshots and voice notes are out of scope.
+DPIA – Data Protection Impact Assessment
 
-Prior work studies LLM copywriting, conversational recommendation, record linkage and bandit-based pricing separately. **To the author's knowledge, no reviewed study integrates cross-channel identity resolution with constraint-verified offer learning in an informal social-commerce setting** (Section 3.6).
+DSR – Design Science Research
 
-## 1.3 Stakeholders and Benefits
+EM – Expectation–Maximisation
+
+HNSW – Hierarchical Navigable Small World (vector index)
+
+IPS / DR – Inverse Propensity Scoring / Doubly Robust (off-policy estimators)
+
+LCB – Lower Confidence Bound
+
+LLM – Large Language Model
+
+MAS – Multi-Agent System
+
+MSME – Micro, Small and Medium-sized Enterprise
+
+NDCG – Normalised Discounted Cumulative Gain
+
+OPE – Off-Policy Evaluation
+
+PDPA – Personal Data Protection Act No. 9 of 2022 (Sri Lanka)
+
+RAG – Retrieval-Augmented Generation
+
+RTO – Return-to-Origin (refused COD parcel)
+
+SafeCOD-TS – Safe COD-aware Thompson Sampling (proposed Algorithm 1)
+
+Singlish – Romanised, code-mixed Sinhala–English text
+
+SKU – Stock-Keeping Unit
+
+SV-Guard – Structured-Verification Guardrail (proposed Algorithm 2)
+
+TS – Thompson Sampling
+
+
+# 1. Introduction & Background
+
+## 1.1 Introduction
+
+Sri Lankan digital commerce is social and conversational. DataReportal (2026) estimates 14.9 million internet users (63.7%) and 9.93 million social media user identities (42.5% of the population), with 9.05 million Facebook ad reach. Among 1,026 surveyed Sri Lankan MSMEs, 83% of online firms relied on Facebook apps and 30% marketed via WhatsApp (DAI, 2022). World Bank (2021) research shows these firms are disproportionately youth- and female-led, suffering ~40% revenue drops during platform disruptions. Meanwhile, 52% of online shoppers prefer Cash on Delivery (COD), up from 48% previously (Daily Mirror, 2025). Sales therefore run from Facebook comments to WhatsApp negotiation and COD parcels whose delivery or Return-to-Origin (RTO) refusal is confirmed 1–7 days later—handled manually.
+
+## 1.2 Background and Motivation
+
+Buyers write in code-mixed Sinhala–English ("Singlish"), which rule-based bots mishandle. Scope covers English, Sinhala and Singlish text; Tamil, images and voice notes are excluded. Prior work studies these sub-problems separately; no reviewed study integrates real-time cross-channel identity resolution, delay-aware factorised safe offer learning (SafeCOD-TS) and deterministic commercial verification (SV-Guard) for emerging-market social commerce (Section 3.7).
+
+Table 1 summarises who benefits from solving these problems.
+
+*Table 1: Stakeholders and expected benefits.*
 
 | Stakeholder | Expected Benefit |
 | :--- | :--- |
-| **MSME sellers** | Less manual work, faster replies, protected profit margins. |
-| **Sales staff** | One view of each customer across platforms, with pre-checked reply drafts. |
-| **Consumers** | Fast, accurate answers and a smooth move between Facebook, WhatsApp and email. |
-| **Researchers** | A reproducible design and benchmark that combines learned models with deterministic business rules. |
+| **Sri Lankan MSMEs** | Automated lead capture, slow-mover clearance and strict margin protection against COD RTO losses. |
+| **Sales operators** | Unified cross-channel profiles, Shadow Mode approval and automatic complaint/bulk escalation. |
+| **Consumers** | Instant, accurate English/Sinhala/Singlish replies with seamless cross-channel continuity. |
+| **AI researchers** | Open benchmark and formal designs (SafeCOD-TS, SV-Guard) uniting delayed safe bandits with deterministic guardrails. |
 
-## 1.4 Research Questions
+## 1.3 Problem in Brief
 
-* **RQ1 (Identity):** How accurately can a hybrid matcher, combining deterministic campaign tokens with probabilistic Fellegi–Sunter linkage, resolve customer identities across Facebook, WhatsApp and email in real time?
-* **RQ2 (Offers):** Do LinUCB and Linear Thompson Sampling, restricted to margin- and stock-compliant offers and trained on a delivery-risk-adjusted profit reward, achieve lower cumulative regret and higher net profit than fixed-discount and ε-greedy policies?
-* **RQ3 (Guardrails):** How far do deterministic guardrails (pre-selection action masking and post-generation message checking) reduce margin, stock and factual violations, and at what cost in false blocks and latency?
-* **RQ4 (Integrated system):** Does the integrated system improve net profit and response quality over a rule-based chatbot and an unconstrained LLM chatbot?
+Manual multi-platform selling creates four linked failures:
 
----
+1. **Lead attrition and slow-mover stagnation:** Delayed replies to comment bursts ("price?", "available da?") lose buyers to competitors, while slow-moving inventory remains unpromoted.
+2. **Identity fragmentation:** Disconnected social schedulers, email tools and WhatsApp bots cannot link a Facebook commenter to their subsequent WhatsApp chat or email, resetting context.
+3. **Unprofitable discounting under delayed COD risk:** Flat discounts ignore buyer elasticity, unit margins and asymmetric COD RTO fees (outbound plus return courier costs). Standard contextual bandits fail here because COD outcomes arrive asynchronously after multi-day delays and exhibit bimodal variance.
+4. **Hallucination and commercial liability:** Unconstrained LLMs can fabricate discounts or misquote stock. In *Moffatt v. Air Canada* (2024), a tribunal held a firm liable for a chatbot-invented policy. Locally, Sections 30 and 31 of Sri Lanka's **Consumer Affairs Authority (CAA) Act No. 9 of 2003** prohibit misleading conduct and false representations, while Section 10 empowers price-marking directions (Parliament of Sri Lanka, 2003).
 
-# 2. Aims and Objectives
+## 1.4 Proposed Solution
 
-**Aim:** To design, implement and evaluate a constraint-aware multi-agent system that automates social-commerce conversations and campaigns, keeps one customer identity across platforms, and learns which offers to make without breaching stock or margin limits.
+This project proposes a constraint-aware multi-agent AI system in LangGraph that links buyer identities across Facebook, WhatsApp and email, learns profit-safe offers under delayed COD outcomes with **SafeCOD-TS**, and verifies every outbound commercial claim with **SV-Guard** before it reaches the buyer (Chapter 5). Four research questions guide the work:
 
-| # | Objective | Measurable Criterion | RQ | Deadline |
-| :--- | :--- | :--- | :--- | :--- |
-| **O1** | Critical literature review and gap matrix. | ≥ 40 sources, the majority peer-reviewed. | All | 03 Jan 2027 |
-| **O2** | Data pipeline and parametric buyer simulator. | Simulated purchase and response rates within ±5 percentage points of the real-data benchmarks (Online Retail II, X5 RetailHero, Hillstrom). | RQ2, RQ4 | 24 Jan 2027 |
-| **O3** | Lead & Identity Agent and Campaign Agent. | Identity pairwise F1 ≥ 0.90 on 2,000 synthetic profiles, also reported on Febrl; median matching time < 1 s; ≥ 95% of 100 generated campaigns correct on price, stock and product facts. | RQ1 | 07 Feb 2027 |
-| **O4** | Offer Agent (bandits) and Recommendation Agent. | Bandit regret below fixed-discount and ε-greedy baselines across 10 seeds in both simulator variants; recommender NDCG@10 reported against popularity and item-similarity baselines. | RQ2 | 07 Mar 2027 |
-| **O5** | Guardrail Agent, LangGraph integration, and local intent evaluation. | 0% margin or stock violations on ≥ 200 adversarial cases; false-block rate ≤ 5%; median added latency < 2 s; intent macro-F1 ≥ 0.80 on 300 annotated local comments (Cohen's κ ≥ 0.70). | RQ3 | 21 Mar 2027 |
-| **O6** | Simulation, human-rated evaluation and live pilot. | Paired Wilcoxon tests (α = 0.05) with effect sizes against both baselines; pilot completed if ethics approval is granted. | RQ4 | 11 Apr 2027 |
-| **O7** | Dissertation and reproducible repository. | Submitted with Dockerised deployment scripts. | Aim | 30 Apr 2027 |
+* **RQ1 (Identity):** How accurately and rapidly can a hybrid matcher (campaign referral tokens + Fellegi–Sunter EM linkage with in-chat confirmation) resolve identities across Facebook, WhatsApp and email in real time?
 
-*Numerical targets are initial engineering targets. They will be agreed with the supervisor and recalibrated after O2. Enabling deliverables are a synthetic Sri Lankan cross-channel identity dataset, an annotated Singlish purchase-intent test set, an adversarial guardrail test suite and mock channel API adapters.*
+* **RQ2 (Safe Offer Learning):** Under 1–7 day COD delays and a shared Gate 1 safety mask, does SafeCOD-TS achieve lower safe-oracle cumulative regret and higher realised net profit than the Stage 2 bandit and fixed-discount baselines?
 
----
+* **RQ3 (Guardrails):** How effectively does SV-Guard (dual-channel JSON verification, multilingual claim parsing against ACID snapshots, bounded repair and template fallback) achieve high claim-extraction recall while minimising false blocks and latency?
+
+* **RQ4 (Integrated System):** Does the full system outperform a rule-based chatbot (`B1`) and an unconstrained LLM (`B2`) in net profit and blinded human-rated quality?
+
+# 2. Aim & Objectives
+
+## 2.1 Aim
+
+To design, implement and evaluate a constraint-aware multi-agent AI system automating Facebook, WhatsApp and email campaigns, resolving cross-channel identities, recommending products from buyer embeddings, and learning profit-safe offers under delayed COD outcomes via `SafeCOD-TS` protected by `SV-Guard`.
+
+## 2.2 Objectives
+
+All objectives (Table 2) satisfy SMART criteria and extend the approved Project Registration Form (refined title to be confirmed with the supervisor):
+
+*Table 2: SMART objectives.*
+
+| # | Objective (Specific) | Measurable Criterion | Achievability & Relevance | RQ | Deadline |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **O1** | Critical literature review and gap matrix. | $\ge 45$ sources (majority peer-reviewed) synthesised. | Grounds gaps in peer-reviewed corpora. | All | 31 Jan 2027 |
+| **O2** | Data pipeline and dual-variant COD simulator. | Simulated conversion/uplift within $\pm 20\%$ relative error (or 95% bootstrap CI) of Online Retail II, X5 RetailHero and Hillstrom. | Open datasets; avoids linear bias. | RQ2, RQ4 | 28 Feb 2027 |
+| **O3** | Lead & Identity (token + Splink) and Campaign Agents. | Pairwise F1 $\ge 0.90$ on 2,000 synthetic Sri Lankan profiles (+ Febrl); latency $< 1\text{ s}$; $\ge 95\%$ of 100 campaign drafts accurate before SV-Guard ($100\%$ after). | Proven Splink EM + signed tokens. | RQ1 | 04 Apr 2027 |
+| **O4** | SafeCOD-TS Offer Agent and `pgvector` Recommender. | SafeCOD-TS outperforms Stage 2 baselines in safe-oracle regret and net profit across 10 seeds in both simulators; NDCG@10 beats popularity/item-kNN. | Closed-form NumPy updates + OBP checks. | RQ2 | 06 Jun 2027 |
+| **O5** | SV-Guard, LangGraph integration and Singlish intent. | $0\%$ violations on extracted claims across $\ge 200$ adversarial cases (by design), parser recall $\ge 98\%$, false-block $\le 5\%$, latency $< 2\text{ s}$; intent macro-F1 $\ge 0.80$ on 300 local comments ($\kappa \ge 0.70$). | SQL assertions + template fallback enforce safety; recall, false blocks, latency and F1 are empirical. | RQ3 | 27 Jun 2027 |
+| **O6** | Simulation, blinded human study and two-week `modo.lk` pilot. | Wilcoxon tests ($\alpha = 0.05$) vs. B1/B2; 150 trilingual scenarios rated; pilot reports $N$, unedited-approval rate and violations (if unapproved by 18 Jul, met via simulation + blinded study). | Author owns `modo.lk`; COI controlled (Section 9.1). | RQ4 | 25 Jul 2027 |
+| **O7** | Dissertation and Dockerised repository. | Submitted with reproducible scripts and checksums. | Incremental writing from March. | Aim | 20 Aug 2027 |
+
+**Enabling Deliverables:** (a) 2,000-profile synthetic Sri Lankan identity benchmark; (b) 300-comment annotated Singlish intent set (post-ethics); (c) 200-case commercial adversarial suite; and (d) mock Meta/WhatsApp/SMTP adapters.
 
 # 3. Literature Review
 
-## 3.1 Omnichannel Retailing and Informal Social Commerce
+## 3.1 Introduction
 
-Verhoef, Kannan and Inman (2015) define omnichannel retailing as the synergetic management of touchpoints to optimise the whole customer experience. Neslin (2022) argues that channel integration is a continuum rather than a binary state. Both assume a retailer that owns its web and physical channels. Sri Lankan MSMEs instead operate on third-party platforms, where customer identifiers are platform-scoped and siloed. Local studies describe platform use (DAI, 2022) and adoption drivers (Rasaputhra *et al.*, 2024) but propose no system architecture.
+This chapter reviews the five research areas the project draws on, from omnichannel retailing to commercial guardrails, and closes with the research gap that defines the problem.
 
-## 3.2 LLM-Based Multi-Agent Systems
+## 3.2 Omnichannel Retailing and Informal Social Commerce
 
-The ReAct framework (Yao *et al.*, 2023) interleaves reasoning with tool actions. Surveys classify multi-agent systems by role specialisation, communication topology and memory (Tran *et al.*, 2025; Yan *et al.*, 2025; Aratchige and Ilmini, 2025), but most evaluations use software or simulated-social benchmarks rather than revenue workflows. CRMAgent (Quan, Li and Chen, 2025) shows that four specialised agents improve e-commerce message templates over single-prompt baselines. However, it does not resolve identities, personalise incentives or check facts against inventory. This project applies the same role decomposition across the sales funnel and pairs LLM reasoning with deterministic modules for auditability.
+Verhoef, Kannan and Inman (2015) define omnichannel retailing as synergetic touchpoint management optimising holistic customer experience, while Neslin (2022) frames integration as a continuum. Both assume formal retailers owning web storefronts and unified CRM IDs. Sri Lankan MSMEs instead rely on third-party social platforms with siloed, platform-scoped identifiers. Local studies document social-commerce prevalence (DAI, 2022; World Bank, 2021) and adoption drivers (Rasaputhra *et al.*, 2024), yet propose no technical architecture for cross-channel automation.
 
-## 3.3 Code-Mixed Intent Detection and Identity Resolution
+## 3.3 LLM-Based Multi-Agent Systems
 
-Purchase intent differs from sentiment: a complaint about delivery fees can signal strong intent (Sharma and Shafiq, 2022). Sinhala–English code-mixed text has been studied for language identification (Smith and Thayasivam, 2019) and classification. Chathuranga and Ranathunga (2021) report a capsule-network classifier that outperformed XLM-R (Conneau *et al.*, 2020) with about 6,500 training samples, and Rathnayake *et al.* (2022) apply adapter-based fine-tuning of multilingual models to code-mixed classification. None of these studies targets commercial purchase intent.
+ReAct (Yao *et al.*, 2023) established that interleaving reasoning with tool calls reduces unsupported outputs. Recent surveys classify LLM multi-agent systems (MAS) by role decomposition, memory and communication topology (Tran *et al.*, 2025; Yan *et al.*, 2025; Aratchige and Ilmini, 2025), yet most benchmarks evaluate coding or synthetic social tasks rather than revenue-bearing workflows. In e-commerce, CRMAgent (Quan, Li and Chen, 2025) shows that four specialised agents outperform single-prompt CRM templates, but it omits cross-channel identity linkage, online incentive learning and live inventory verification. Role decomposition therefore requires pairing LLM reasoning with deterministic control graphs.
 
-Linking a commenter to a WhatsApp thread is an entity-resolution task. Fellegi and Sunter (1969) classify record pairs as matches, non-matches or uncertain pairs using likelihood ratios. Practical pipelines add standardisation, blocking and expectation–maximisation (EM) weight estimation (Christen, 2012), as implemented in Splink (Ministry of Justice, 2024). Neural matchers such as Ditto (Li *et al.*, 2020) and LLM matchers (Peeters, Steiner and Bizer, 2025) are more accurate on rich records but slower and opaque. Classical linkage also runs offline in batches. This project adapts it for **real-time conversational linkage**: campaign tokens give deterministic matches, and uncertain probabilistic matches are confirmed with the buyer in chat.
+## 3.4 Code-Mixed Intent Detection and Identity Resolution
 
-## 3.4 Recommendation and Contextual Bandits
+Purchase intent diverges from sentiment: complaints about delivery fees frequently signal high buying readiness (Sharma and Shafiq, 2022). For Romanised Sinhala–English ("Singlish"), early work addressed language identification (Smith and Thayasivam, 2019). Chathuranga and Ranathunga (2021) showed capsule networks outperforming XLM-RoBERTa (Conneau *et al.*, 2020) on ~6,500 code-mixed samples, while Rathnayake *et al.* (2022) improved low-resource code-switched classification via multilingual adapters. However, neither targets commercial purchase-intent taxonomies (price enquiry, negotiation, complaint escalation).
 
-Conversational recommender systems elicit preferences through dialogue (Jannach *et al.*, 2021). LLM-centred recommenders such as InteRecAgent (Huang *et al.*, 2023b), RecMind (Wang *et al.*, 2023) and the sales agent of Kim *et al.* (2025) choose *which item* to suggest but ignore *which discount* closes the sale profitably.
+Linking a Facebook commenter to a WhatsApp thread is an entity-resolution problem. Fellegi and Sunter (1969) formulated probabilistic likelihood-ratio matching, modernised with blocking and Expectation–Maximisation (EM) parameter estimation (Christen, 2012) in Splink (Ministry of Justice, 2024). Neural matchers such as Ditto (Li *et al.*, 2020) and LLM matchers (Peeters, Steiner and Bizer, 2025) raise recall on rich text but add latency, cost and opacity—unacceptable when mis-merging exposes private orders. Because classical and neural matchers run offline in batches, this project adapts Splink into a real-time conversational matcher combining signed campaign tokens with high-precision EM fallback and in-chat buyer confirmation.
 
-Contextual bandits choose actions from context features and learn only from the chosen arm's reward (Lattimore and Szepesvári, 2020). LinUCB (Li *et al.*, 2010) adds upper-confidence bounds to ridge regression. Thompson Sampling performs strongly in practice and tolerates delayed feedback (Chapelle and Li, 2011; Agrawal and Goyal, 2013; Russo *et al.*, 2018), which matters because COD outcomes arrive days after an offer. At ASOS, Zhang *et al.* (2024) embedded Thompson Sampling in an integer programme for personalised discounts under a global budget. Conservative bandits (Kazerouni *et al.*, 2017) and bandits with knapsacks (Badanidiyuru, Kleinberg and Slivkins, 2013) control constraints in aggregate, whereas an MSME needs every single order to respect its margin floor. This project therefore masks non-compliant offers before selection, checks every draft message afterwards, and validates policies off-policy with the Open Bandit Pipeline (Saito *et al.*, 2021).
+## 3.5 Conversational Recommendation and Delayed, Safe Contextual Bandits
 
-## 3.5 Guardrails and Commercial Factuality
+Conversational recommenders elicit buyer preferences through dialogue (Jannach *et al.*, 2021). LLM agents such as InteRecAgent (Huang *et al.*, 2023b), RecMind (Wang *et al.*, 2023) and Kim *et al.* (2025) select which item or persuasion tactic to use, yet ignore which discount maximises realised net profit.
 
-Hallucination is intrinsic to autoregressive LLMs (Huang *et al.*, 2023a). Retrieval-augmented generation (Lewis *et al.*, 2020) helps, but models can still misstate numbers. NeMo Guardrails (Rebedea *et al.*, 2023) and the safeguards surveyed by Dong *et al.* (2024) mainly target topical safety, toxicity and prompt injection. Commercial invariants, such as matching quoted prices to the database, receive little attention. This project extracts structured claims from each draft and validates them deterministically against live data before dispatch.
+Contextual bandits optimise sequential personalisation under partial feedback (Lattimore and Szepesvári, 2020). LinUCB (Li *et al.*, 2010) and Linear Thompson Sampling (LinTS; Chapelle and Li, 2011; Agrawal and Goyal, 2013; Russo *et al.*, 2018) assume that each reward is observed immediately, is unconstrained per round, and is generated by a single linear model. Sri Lankan COD social commerce breaks all three assumptions:
 
-## 3.6 Research Gap
+1. **Stochastic Delayed Feedback:** Conversion is immediate ($\tau = 0$), whereas COD delivery or RTO arrives 1–7 days later. Vernade *et al.* (2020) formalised delayed, censored linear bandits (OTFLinUCB, OTFLinTS) with $\tilde{O}(d\sqrt{T})$ regret, and Zhou, Xu and Blanchet (2019) extended delay-adaptive learning to generalised linear bandits. Naively updating ridge matrices with a provisional reward $\hat{R}_t$ and overwriting later corrupts $V_a$ and injects misspecification bias. Because RTOs follow repeated delivery attempts, arrival-order updates also over-sample fast deliveries—addressed via windowing (Vernade *et al.*, 2020).
 
-| Study | Campaigns | Real-time identity linkage | Recommendation | Learned offers | Business guardrails | Multi-channel |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Quan, Li & Chen (2025) | ✓ | – | – | – | Partial | Partial |
-| Huang *et al.* (2023b); Wang *et al.* (2023) | – | – | ✓ | – | – | Chat only |
-| Kim *et al.* (2025) | – | – | ✓ | Persuasion only | – | Chat only |
-| Zhang *et al.* (2024) | – | – | – | ✓ | Global budget | – |
-| Fellegi & Sunter (1969); Li *et al.* (2020) | – | Batch only | – | – | – | – |
-| Rebedea *et al.* (2023) | – | – | – | – | Safety/toxicity | – |
-| **Proposed system** | ✓ | **✓** | ✓ | **✓** | **✓ (margin, stock, facts)** | ✓ |
+2. **Per-Order Margin Safety:** Conservative bandits (Kazerouni *et al.*, 2017), Bandits with Knapsacks (Badanidiyuru, Kleinberg and Slivkins, 2013) and ASOS's DISCO (Zhang *et al.*, 2024) enforce global budgets. Amani, Alizadeh and Thrampoulidis (2019) proposed Safe-LUCB for per-round safety under immediate feedback. MSMEs require every order to satisfy unit margin floors (with a slow-mover clearance band) and non-negative COD-risk-adjusted expected profit.
 
-Existing work solves sub-problems in isolation. The gap addressed here is their integration for emerging-market social commerce, with identity resolution, profit-safe offer learning and guardrails as the core.
+3. **Mixed-Process Reward:** Realised profit multiplies conversion willingness by courier delivery completion, making single-scalar regression misspecified and high-variance. Factorising conversion and delivery into two Bayesian heads—validated off-policy via Open Bandit Pipeline IPS/DR estimators (Saito *et al.*, 2021)—eliminates provisional bias and lowers variance.
 
----
+## 3.6 Commercial Guardrails and Hallucination Mitigation
 
-# 4. Technologies and Resources
+Hallucination is intrinsic to autoregressive LLMs (Huang *et al.*, 2023a). Retrieval-Augmented Generation (Lewis *et al.*, 2020) improves grounding, yet LLMs still miscalculate discounts or misquote stock. NeMo Guardrails (Rebedea *et al.*, 2023) and safeguards surveyed by Dong *et al.* (2024) focus on toxicity and prompt injection rather than transactional commercial invariants. Given *Moffatt v. Air Canada* (2024) and Sri Lanka's CAA Act No. 9 of 2003, probabilistic LLM self-checks are inadequate; deterministic claim extraction verified against ACID database snapshots with template fallback is essential.
 
-## 4.1 Technology Stack
+## 3.7 Problem Definition
 
-| Layer | Technology | Justification (alternative rejected) |
+Table 3 compares the closest prior work against the five capabilities this project needs.
+
+*Table 3: Research gap synthesis.*
+
+| Prior Work | Multi-Channel Campaigns | Real-Time Identity | Behaviour Recs | Delayed Safe Bandits | Deterministic Commercial Guardrails |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Quan, Li & Chen (2025) | ✓ | – | – | – | Partial |
+| Huang *et al.* (2023b); Wang *et al.* (2023) | – | – | ✓ | – | – |
+| Kim *et al.* (2025) | – | – | ✓ | Persuasion only | – |
+| Zhang *et al.* (2024) — DISCO | – | – | – | Global budget, immediate | – |
+| Vernade *et al.* (2020); Zhou *et al.* (2019) | – | – | – | Delayed only | – |
+| Amani *et al.* (2019) — Safe-LUCB | – | – | – | Per-round safety, immediate | – |
+| Fellegi & Sunter (1969); Peeters *et al.* (2025) | – | Batch only | – | – | – |
+| Rebedea *et al.* (2023) — NeMo | – | – | – | – | Safety/toxicity only |
+| **Proposed (`SafeCOD-TS` + `SV-Guard`)** | **✓** | **✓ (Token+EM)** | **✓** | **✓ (Factorised, Delayed, Safe)** | **✓ (ACID + Fallback)** |
+
+## 3.8 Summary
+
+No reviewed study combines real-time cross-channel identity resolution, delay-aware per-order safe offer learning and deterministic commercial verification for emerging-market social commerce. This gap defines the research problem addressed by RQ1–RQ4.
+
+# 4. Technology
+
+Table 4 lists the technology adopted for each layer of the solution and why it fits the problem.
+
+*Table 4: Technology stack and justification.*
+
+| Layer | Technology | Justification (Rejected Alternative) |
 | :--- | :--- | :--- |
-| Orchestration | **LangGraph** (LangChain, 2025) | A directed state graph guarantees that the Guardrail Agent sees every draft and supports checkpointing and human handoff. AutoGen's conversational routing makes strict ordering harder to guarantee. |
-| Language model | **Claude API**, with the GPT API as fallback | Avoids a local GPU. Singlish quality will be checked on 50 messages before adoption. Local LLMs are expected to be weaker in Sinhala. |
-| Intent classifier | Fine-tuned **XLM-RoBERTa** (Conneau *et al.*, 2020) | Fast local inference on code-mixed text. A zero-shot LLM is used only as a baseline and for weak labelling. |
-| Identity resolution | Fellegi–Sunter via **Splink** | Unsupervised EM and transparent match weights. Ditto is too opaque for auditable linkage. |
-| Database | **PostgreSQL 16 + `pgvector`** (Kane, 2025), HNSW index (Malkov and Yashunin, 2020) | One ACID store for inventory, customers and vectors. Pinecone and Milvus add operational overhead. |
-| Bandits | Custom **NumPy** LinUCB and Linear TS, plus Open Bandit Pipeline | Full control of per-arm masking and the custom reward. Vowpal Wabbit is less transparent for this. |
-| Channels | Meta Graph API, WhatsApp Business Cloud API, SMTP | Official, policy-compliant APIs. Unofficial WhatsApp libraries risk account bans. |
-| Backend and UI | **FastAPI** + **Streamlit** | A lightweight operator dashboard for Shadow Mode approval and handoff. |
+| **Orchestration** | **LangGraph** (LangChain, 2025) | Directed state graph enforces SV-Guard on every draft with checkpointed Shadow Mode. (*Rejected:* AutoGen's looser routing.) |
+| **LLM Gateway** | **LiteLLM** (model-agnostic) | Avoids vendor bias and local GPU cost; Gemini, Claude and GPT benchmarked on 50 trilingual messages before selection. (*Rejected:* small local LLMs weak in Sinhala.) |
+| **Intent Classifier** | Fine-tuned **XLM-RoBERTa** (Conneau *et al.*, 2020) | Fast ($<50\text{ ms}$) local code-mixed inference. (*Rejected:* zero-shot LLM per comment; kept as baseline/fallback.) |
+| **Identity Linkage** | Tokens + **Splink** (EM) | Transparent weights and unsupervised EM. (*Rejected:* Ditto/LLM matchers—slower, opaque.) |
+| **Database** | **PostgreSQL 16 + `pgvector`** (Kane, 2025), HNSW (Malkov and Yashunin, 2020) | Single ACID store for stock, unit costs, identities and embeddings. (*Rejected:* standalone Pinecone/Milvus.) |
+| **Bandits & OPE** | Custom **NumPy/SciPy** + **Open Bandit Pipeline** | Full control of factorised delayed heads and LCB masking. (*Rejected:* Vowpal Wabbit.) |
+| **Channels & UI** | Meta Graph, WhatsApp Cloud, SMTP; **FastAPI** + **Streamlit** | Policy-compliant APIs (no unofficial scrapers) plus Shadow Mode and kill-switch UI. |
 
-## 4.2 Data Strategy
+# 5. Design
 
-No public dataset combines cross-channel conversations, unit costs and COD outcomes, so the project combines several sources:
+## 5.1 System Architecture
 
-* **Online Retail II** (Chen, 2019; CC BY 4.0): user–item histories for the recommender and SKU sales velocity for slow-moving stock.
-* **X5 RetailHero** (X5 Retail Group, 2019) and **Hillstrom email** (Hillstrom, 2008): real response uplift data for SMS/messaging and email, used to calibrate the simulator's channel parameters.
-* **Starbucks Rewards offers** (Udacity, 2018): a *simulated* dataset, used only to structure offer types (BOGO, discount, informational) and never as a calibration target.
-* **Open Bandit Dataset** (Saito *et al.*, 2021; CC BY 4.0): real logged data for off-policy evaluation (IPS and Doubly Robust estimators).
-* **Intent data**: Bitext customer-support data (Bitext, 2023), the public Sinhala–English code-mixed corpus of Rathnayake *et al.* (2022) and author-written Singlish purchase messages for training. A held-out set of 300 comments from modo.lk's own Facebook page will be collected **only after ethics approval** and labelled by two annotators.
-* **Identity data**: Febrl (Christen, 2008) plus 2,000 synthetic Sri Lankan cross-channel profiles with realistic name, phone-format and handle noise.
-* **COD outcomes**: no public source exists. The return rate is an explicit simulator assumption, varied across low, medium and high scenarios. It will be recalibrated from anonymised modo.lk order history only if ethics approval allows.
-* **Pilot store (modo.lk)**: catalogue, unit margins and pseudonymised pilot traffic from modo.lk, a Sri Lankan e-commerce store owned and operated by the author. Data and API access therefore do not depend on a third party; the resulting conflict of interest is managed as described in Section 6.
-
-## 4.3 Resources
-
-The project needs a 16 GB RAM workstation, about USD 30 of cloud GPU time for fine-tuning, USD 50–100 for LLM API calls, a verified Meta business account, a WhatsApp Business Cloud test number, admin and webhook access to modo.lk, and bi-weekly supervision.
-
----
-
-# 5. Method and Workplan
-
-## 5.1 Methodology and Architecture
-
-The project follows **Design Science Research** (Hevner *et al.*, 2004; Peffers *et al.*, 2007), moving through problem identification, design, build, demonstration and evaluation in two-week sprints. The agents are built in pipeline order so that an end-to-end skeleton runs early.
+Figure 1 shows the top-level design. The Campaign Agent posts slow-moving stock with signed referral tokens; the Lead & Identity Agent classifies intent and links the buyer; the Recommendation Agent ranks products; the Offer Agent (SafeCOD-TS) chooses a safe discount; and the Guardrail Agent (SV-Guard) verifies every draft before it is sent. Courier outcomes flow back to the Offer Agent asynchronously.
 
 ```mermaid
 flowchart LR
-    A[Campaign Agent<br/>Stock-aware posts + ref tokens] -.->|buyer replies| B[Lead & Identity Agent<br/>Intent + token / Fellegi-Sunter]
-    B --> C[Recommendation Agent<br/>Behaviour embeddings + popularity fallback]
-    C --> M[Action mask<br/>Shared rule engine: margin, stock, clearance band]
-    M --> D[Offer Agent<br/>LinUCB / TS + LLM draft]
-    D --> E[Guardrail Agent<br/>Same rule engine + fact check]
-    E -->|Pass| F((Customer<br/>FB · WhatsApp · Email))
-    E -->|Fail: rewrite ≤ 3| D
-    F -->|Order / COD outcome| D
+    A["Campaign Agent<br/>Slow-mover SKUs + ref tokens"] -.->|buyer replies| B["Lead & Identity Agent<br/>XLM-R Intent + Token / Splink EM"]
+    B --> C["Recommendation Agent<br/>pgvector HNSW + Popularity Fallback"]
+    C --> D["Offer Agent: SafeCOD-TS<br/>Dual-Head Delayed Bandit + Safety Mask"]
+    D -->|"JSON payload + draft"| E["Guardrail Agent: SV-Guard<br/>Multilingual Parser + ACID SQL Check"]
+    E -->|Pass| F(("Customer<br/>FB · WhatsApp · Email"))
+    E -->|"Fail: Exact-Diff Repair (<=2)"| D
+    E -->|"Fail >2: Verified Template"| F
+    F -->|"Immediate Order (t=0)"| D
+    F -.->|"Async Courier COD Webhook (t=1..7d)"| D
 ```
 
-*Figure 1: Multi-agent pipeline in LangGraph. The dashed edge marks the outbound campaign, which is separate from the inbound conversation flow.*
+*Figure 1: Multi-agent LangGraph pipeline. Solid arrows show synchronous inbound flow; dashed arrows show outbound campaigns and asynchronous COD feedback.*
 
-**Identity resolution.** Platforms expose different fields: Facebook gives a page-scoped ID and display name, WhatsApp gives a phone number and profile name, and email gives an address and name. Because the only shared attribute is often the name, a **campaign token** in click-to-WhatsApp and email links provides the primary deterministic match. Fellegi–Sunter scoring over the name and any phone or email the buyer has provided is a fallback. Uncertain matches are never merged silently: the agent asks the buyer to confirm.
+## 5.2 Hybrid Identity Resolution and Recommendation
 
-**Recommendation.** User and item vectors are learned from purchase histories with implicit-feedback matrix factorisation and stored in `pgvector`. First-time buyers receive category-popularity ranking. Online Retail II contains no dialogue, so this offline test measures ranking quality only.
+Outbound links embed signed referral tokens (`ref_tok`) for deterministic linking. Without a token, Splink scores normalised names and volunteered contact details: matches above $\tau_{\text{high}}$ auto-link, while pairs in $[\tau_{\text{low}}, \tau_{\text{high}})$ trigger in-chat buyer confirmation. Implicit-feedback `pgvector` embeddings retrieve similar buyers' items, with category-popularity fallback for cold-start leads.
 
-**Shared rule engine.** The action mask and the Guardrail Agent call the same rule engine, so they apply the same limits. It enforces the margin floor and positive stock, and it unlocks a pre-approved clearance band for SKUs whose 30-day sales velocity marks them as slow-moving. The bandit can therefore select clearance offers, and the Guardrail Agent re-verifies them.
+## 5.3 Algorithm 1 — SafeCOD-TS
 
-**Delivery-risk-adjusted reward.**
-$$R_t = \begin{cases} P_{\text{sell}} - C_{\text{unit}} - D_t - F_t & \text{delivered} \\ -(F_{\text{out}} + F_{\text{ret}}) & \text{returned} \\ 0 & \text{no order} \end{cases}$$
-In this reward, $P_{\text{sell}}$ is the price, $C_{\text{unit}}$ the unit cost, $D_t$ the discount, $F_t$ the delivery cost borne by the seller, and $F_{\text{out}}$ and $F_{\text{ret}}$ the outbound and return delivery costs. Until the outcome is known, a provisional reward $\hat{R}_t = \hat{P}_t(P_{\text{sell}} - C_{\text{unit}} - D_t - F_t) - (1-\hat{P}_t)(F_{\text{out}} + F_{\text{ret}})$ is used, where $\hat{P}_t$ is the estimated delivery-success probability. To avoid proxy discrimination, $\hat{P}_t$ uses order-level features (channel, basket value, prior order history) and **excludes delivery district**.
+SafeCOD-TS (Factorised, Delay-Aware, Margin-Safe Contextual Thompson Sampling) extends delayed (Vernade *et al.*, 2020) and safe (Amani *et al.*, 2019) linear bandits. It maintains two decoupled Bayesian linear-Gaussian heads:
 
-**Human escalation.** The system hands the conversation to a human when the intent classifier labels a message as a complaint, when a bulk or custom order is requested, or when a draft fails the guardrail three times.
+* **Immediate Conversion Head ($\tau = 0$):** $\theta_a^{\text{conv}} \sim \mathcal{N}(\mu_a^{\text{conv}}, \Sigma_a^{\text{conv}})$, updated immediately on order placement ($y_t^{\text{conv}} \in \{0,1\}$), with sampled probability $\tilde{p}_{\text{conv}}(x_t, a) = \operatorname{clip}_{[0,1]}(x_t^\top \tilde{\theta}_a^{\text{conv}})$.
 
-### Evaluation
+* **Delayed Delivery Head ($\tau_t \in [1, 7]$ days):** $\theta^{\text{del}} \sim \mathcal{N}(\mu^{\text{del}}, \Sigma^{\text{del}})$ over order features $\phi(x_t, a)$ (channel, basket value, offer type, prior orders—**excluding delivery district**). Pending orders wait in buffer $\mathcal{P}_t$ and update $(\mu^{\text{del}}, \Sigma^{\text{del}})$ **only once their 7-day window closes** (confirmed `DELIVERED`/`RTO` or timeout treated as RTO), avoiding arrival-order selection bias, provisional-reward bias and double-counting.
 
-* **Stage 1, components:** identity precision, recall, pairwise F1 and matching time; intent macro-F1; Hit@10 and NDCG@10; bandit cumulative regret and net profit; guardrail violation rate, false-block rate and latency; factual accuracy of campaigns.
-* **Stage 2, simulation:** a parametric simulator models $P(\text{purchase} \mid \text{user}, \text{item}, \text{offer}, \text{channel})$ and COD returns over 10 seeds. To avoid favouring linear bandits, a **linear and a non-linear (gradient-boosted) response variant** are both used. The simulator does not model message wording, so it compares **offer and guardrail policies** across the full system, **B1** (a rule-based bot with a fixed 10% discount), **B2** (an unconstrained LLM that chooses its own discount) and ablations. It is evaluated with paired Wilcoxon tests (α = 0.05).
-* **Stage 3, response quality:** 150 scripted buyer scenarios in English, Sinhala and Singlish are run through the full system, B1 and B2. Two blinded raters score factual accuracy, helpfulness and language fit on a 1–5 scale, with Cohen's κ reported (Cohen, 1960). An LLM judge is used only as a secondary check.
-* **Stage 4, pilot (subject to ethics approval):** Week 1 runs in **Shadow Mode**, where a reviewer other than the author (modo.lk staff or an independent reviewer) approves or edits drafts. Week 2 moves to live automated replies only if at least 100 drafts were reviewed, at least 90% were approved without edits, and there were no margin or stock violations. Results are reported as operational validation rather than statistical proof.
+* **Asymmetric Exploration–Safety Rule:** Sample $\tilde{\theta}_a^{\text{conv}}$ optimistically while computing a dimensionally consistent, **delay-inflated Lower Confidence Bound (LCB)** on delivery completion:
 
-## 5.2 Work Plan
+$$\underline{p}_{\text{del}}(x_t, a) = \operatorname{clip}_{[0,1]}\!\left(\phi(x_t, a)^\top \mu^{\text{del}} - \beta_t \sqrt{1 + \frac{\gamma |\mathcal{P}_t|}{n_t + n_0}}\,\|\phi(x_t, a)\|_{\Sigma^{\text{del}}}\right)$$
+
+where $n_t$ counts resolved delivery outcomes and $n_0 > 0$ regularises cold start, scaling caution with pending COD exposure without biasing $\mu^{\text{del}}$.
+
+* **Dual-Gate Per-Order Safety Mask ($\mathcal{A}_t^{\text{safe}}$):** Let $m_{\text{unit}}(a) = P_{\text{sell}} - C_{\text{unit}} - D_a - F_t$ and $C_{\text{rto}} = F_{\text{out}} + F_{\text{ret}}$. An arm $a$ is admissible iff:
+
+$$\mathcal{A}_t^{\text{safe}} = \left\{ a \in \mathcal{A} \;\middle|\; \text{stock}(i_t) > 0 \;\wedge\; m_{\text{unit}}(a) \ge m_{\min}(i_t, v_{30}) \;\wedge\; \underline{\Pi}(x_t, a) \ge 0 \right\}$$
+
+where $m_{\min}(i_t, v_{30})$ relaxes to clearance floor $m_{\text{clr}}$ for slow movers ($v_{30} < \tau_{\text{slow}}$) and $\underline{\Pi}(x_t, a) = \underline{p}_{\text{del}}(x_t, a)\,m_{\text{unit}}(a) - (1 - \underline{p}_{\text{del}}(x_t, a))\,C_{\text{rto}}$. SafeCOD-TS picks $a_t = \arg\max_{a \in \mathcal{A}_t^{\text{safe}}} \tilde{p}_{\text{conv}}(x_t, a)\cdot \underline{\Pi}(x_t, a)$. If $\mathcal{A}_t^{\text{safe}} = \emptyset$, it offers `no_discount` if Gate 1 passes; otherwise it makes no offer (reports out-of-stock or hands off to staff). Performance is measured via **safe-oracle cumulative regret**, $\sum_{t=1}^T (\max_{a \in \mathcal{A}_t^{\text{safe}*}} \mathbb{E}[R_t \mid x_t, a] - \mathbb{E}[R_t \mid x_t, a_t])$, against the true optimal safe arm.
+
+```mermaid
+flowchart TD
+    X["Context x_t & SKU i_t"] --> G1["Gate 1: Stock > 0 &<br/>Margin >= m_min(i_t, v_30)"]
+    G1 --> DEL["Delayed Delivery Head (mu_del, Sigma_del)<br/>+ Pending Buffer P_t Inflation"]
+    DEL --> G2["Gate 2: Pessimistic Profit<br/>Pi_LCB(x_t, a) >= 0"]
+    G2 --> SAFE["Safe Arm Set A_safe"]
+    CONV["Immediate Conversion Head<br/>Sample theta_conv ~ N(mu, Sigma)"] --> SEL["Select argmax p_conv_tilde * Pi_LCB"]
+    SAFE --> SEL
+    SEL --> ACT["Dispatch Offer a_t via SV-Guard"]
+    ACT -->|"Immediate y_conv (t=0)"| CONV
+    ACT -->|"If Ordered: Enqueue"| BUF["Pending Order Buffer P_t"]
+    BUF -.->|"Window closed (t=7d)<br/>DELIVERED / RTO / timeout=RTO"| DEL
+```
+
+*Figure 2: SafeCOD-TS dual-head decision loop separating immediate conversion exploration from delayed COD delivery safety.*
+
+## 5.4 Algorithm 2 — SV-Guard
+
+In SV-Guard (Structured Verification and Bounded-Repair Guardrail), offer drafts emit typed JSON (`arm_id`, `sku_id`, `quoted_price`, `discount_lkr`, `delivery_fee_lkr`, `message_text`). A deterministic multilingual parser (English, Sinhala `රු.`, Singlish `2.5k`/`rs 2500`/`10%`) extracts price, discount, delivery-fee and stock claims from `message_text` and asserts exact equality against the JSON payload and a read-committed PostgreSQL snapshot. Mismatches return a structured diff (`field`, `claimed`, `ground_truth`) for up to $K = 2$ LLM repairs; if repair 2 fails, SV-Guard renders a pre-verified multilingual template. Zero violations therefore hold by construction for all parser-extracted claims; evaluation empirically measures parser recall (missed-claim rate), false blocks, repair rate and latency. Complaints and bulk requests escalate to staff.
+
+# 6. Resource Requirement
+
+Due to a lack of one source that contains conversational data, margins and COD information, data is integrated from: Online Retail II (Chen, 2019; CC BY 4.0) which provides embeddings for consumers and SKUs (`pgvector`) alongside 30 day slow-mover speed measures; X5 RetailHero (X5 Retail Group, 2019) and Hillstrom Email (Hillstrom, 2008) for channel performance scaling; Starbucks Rewards (Udacity, 2018; simulated) for arm-type information; and Open Bandit Dataset (Saito et al., 2021; CC BY 4.0) for IPS/DR out-of-policy evaluation. Bitext (Bitext, 2023), Rathnayake et al. (2022) and hand-drafted Singlish conversation data are utilised for training intent recognition. Post-ethics, 300 `modo.lk` comments will be double-annotated for use in this respect. Febrl (Christen, 2008) and 2000 artificially-generated Sri Lankan profiles (with transliteration and `+94`/`07x` artefacts) are used for entity matching. COD RTO percentages (10%, 20%, 30%) and 1-7 day lags are simulation hyper-parameters (potentially tuned using anonymised `modo.lk` usage logs post-ethics). Current and pilot period web traffic is sourced from `modo.lk` (owned by author; COI managed in Section 9.1).
+
+**Resources:** 16 GB RAM workstation, 8GB Nvidia RTX 3060 GPU (XLM-RoBERTa fine-tuning), USD 20–50 LLM API credits, Meta/WhatsApp Cloud test credentials, `modo.lk` webhooks and bi-weekly supervision.
+
+# 7. Methodology
+
+The project follows Design Science Research (Hevner *et al.*, 2004; Peffers *et al.*, 2007) in two-week build–evaluate sprints. Evaluation runs in four stages:
+
+* **Stage 1 (Components):** Identity precision/recall/F1 and latency; Singlish intent macro-F1 ($\kappa$); recommender Hit@10 and NDCG@10; SV-Guard parser recall, violation rate, false-block rate and latency on $\ge 200$ adversarial prompts; pre- and post-guardrail campaign accuracy.
+
+* **Stage 2 (Dual-Variant Simulation & Ablations):** Linear and non-linear (GBDT) simulators run across 10 seeds and three RTO regimes (10%, 20%, 30%) with 1–7 day outcome-dependent delays. All learning policies share the Gate 1 hard mask to isolate learning quality. Canonical baselines: `OTFLinTS` (Vernade *et al.*, 2020), `LinUCB`, provisional-reward `Linear TS`, $\varepsilon$-greedy, fixed 10% discount (`FD-10`), and unconstrained LLM (`B2`). Ablations remove: (i) factorisation (single scalar reward), (ii) LCB (using posterior mean), (iii) resolved-window updates (arrival-order), and (iv) pending-order inflation. Tested via paired Wilcoxon tests ($\alpha = 0.05$) plus Open Bandit Pipeline IPS/DR checks.
+
+* **Stage 3 (Blinded Human Rating):** 150 scenarios (50 English, 50 Sinhala, 50 Singlish) comparing the full system against rule-based chatbot `B1` and unconstrained LLM `B2`, scored by two blinded raters (excluding the author) on 1–5 accuracy, helpfulness and language-fit scales with Cohen's $\kappa$ (Cohen, 1960); LLM judge secondary.
+
+* **Stage 4 (Two-Week `modo.lk` Pilot — Post-Ethics):** Week 1 runs in Shadow Mode with an independent reviewer (not the author). Week 2 automation requires $\ge 100$ reviewed drafts, $\ge 90\%$ unedited approval and zero margin/stock violations; reported as operational validation ($N$, approval rate, violations).
+
+# 8. Work Plan
 
 ```mermaid
 gantt
-    title MSc Project Schedule (December 2026 – April 2027)
+    title MSc Project Schedule (December 2026 – August 2027)
     dateFormat  YYYY-MM-DD
-    axisFormat  %d %b
+    axisFormat  %b
     section Foundation
-    Literature review                     :p1, 2026-12-07, 2027-01-03
-    Ethics application & modo.lk setup    :p1b, 2026-12-07, 2027-01-03
-    Ethics approval target                :milestone, mE, 2027-02-28, 0d
+    Literature review & gap matrix        :p1, 2026-12-07, 2027-01-31
+    Ethics application & DPIA             :p1b, 2026-12-07, 2027-01-10
+    Ethics approval target                :milestone, mE, 2027-03-28, 0d
     section Data & Simulation
-    Data pipeline & simulator             :p2, 2026-12-21, 2027-01-24
-    section Agent Engineering
-    Identity & Campaign Agents            :p3, 2027-01-04, 2027-02-07
-    Offer & Recommendation Agents         :p4, 2027-01-25, 2027-03-07
-    Guardrail, integration, local intent set :p5, 2027-02-22, 2027-03-21
+    Data pipeline & dual simulator        :p2, 2027-01-04, 2027-02-28
+    section Engineering
+    Identity & Campaign Agents            :p3, 2027-02-01, 2027-04-04
+    Interim viva                          :milestone, mI, 2027-04-24, 0d
+    SafeCOD-TS & pgvector Recommender     :p4, 2027-03-08, 2027-06-06
+    SV-Guard, LangGraph & local intent    :p5, 2027-04-26, 2027-06-27
     section Evaluation & Thesis
-    Simulation & human-rated evaluation   :p6, 2027-03-08, 2027-04-11
-    Live pilot (Shadow + Auto)            :p7, 2027-03-22, 2027-04-04
-    Dissertation writing                  :p8, 2027-03-01, 2027-04-25
-    Final submission                      :milestone, m7, 2027-04-30, 0d
+    Simulation & blinded human study      :p6, 2027-06-07, 2027-07-25
+    Live modo.lk pilot (Shadow + Auto)    :p7, 2027-07-05, 2027-07-18
+    Dissertation writing & Docker repo    :p8, 2027-03-01, 2027-08-13
+    Final submission                      :milestone, m7, 2027-08-20, 0d
 ```
 
-*Figure 2: Gantt chart. The pilot ends three weeks before writing is complete.*
+*Figure 3: Project Gantt chart (December 2026 – August 2027).*
+
+Semester 2 taught modules run from February to early June 2027, so engineering proceeds at part-time pace until then; June to August is full-time, and the final week before submission is kept as a buffer.
+
+*Table 5: Milestones and deliverables.*
 
 | Milestone | Date | Deliverable |
 | :--- | :--- | :--- |
-| M1 | 03 Jan 2027 | Literature review complete; ethics application submitted. |
-| M2 | 24 Jan 2027 | Data pipeline and simulator calibrated. |
-| M3 | 07 Feb 2027 | Identity and Campaign Agents benchmarked. |
-| ME | 28 Feb 2027 | Ethics approval target (required before local data collection and the pilot). |
-| M4 | 07 Mar 2027 | Offer and Recommendation Agents evaluated. |
-| M5 | 21 Mar 2027 | Guardrail Agent integrated, red-teamed, local intent set evaluated. |
-| M6 | 11 Apr 2027 | Simulation, human-rated evaluation and pilot (22 Mar – 4 Apr) complete. |
-| M7 | 30 Apr 2027 | Dissertation and Docker repository submitted. |
+| **M0** | 10 Jan 2027 | Ethics application and DPIA submitted. |
+| **M1** | 31 Jan 2027 | Literature review and gap matrix complete. |
+| **M2** | 28 Feb 2027 | Data pipeline and calibrated linear/GBDT simulator complete. |
+| **ME** | 28 Mar 2027 | Ethics approval gate (before local data and pilot). |
+| **M3** | 04 Apr 2027 | Identity (token + Splink) and Campaign Agents benchmarked. |
+| **MI** | Late Apr 2027 | Interim viva: simulator, identity and SafeCOD-TS prototype. |
+| **M4** | 06 Jun 2027 | SafeCOD-TS and `pgvector` Recommender benchmarked. |
+| **M5** | 27 Jun 2027 | SV-Guard red-teamed (200 cases); local intent evaluated. |
+| **M6** | 25 Jul 2027 | Simulation, blinded study and `modo.lk` pilot (05–18 Jul) complete. |
+| **M7** | 20 Aug 2027 | Dissertation and Docker repo submitted (viva: late Aug). |
 
-## 5.3 Risks
+*Table 6: Risks (L = likelihood, I = impact) and contingencies.*
 
-| Risk | L | I | Mitigation |
+| Risk | L | I | Mitigation & Contingency |
 | :--- | :---: | :---: | :--- |
-| Meta/WhatsApp approval delays | H | M | Apply in Week 1; build mock webhook adapters; fall back to sandbox numbers or an email-only pilot. |
-| Ethics approval delayed | M | H | Submit by 3 Jan. If approval arrives after 21 Mar, shift the pilot to 5–18 Apr. If there is no approval by 4 Apr, drop the pilot and the local intent set and evaluate intent on public code-mixed data. |
-| Low pilot traffic | M | M | Treat the simulation and human-rated studies as primary evidence and report the pilot's sample size openly. |
-| Weak Singlish intent accuracy | M | M | Weak supervision and augmentation; an LLM fallback for low-confidence predictions. |
-| Scope overrun | M | H | Core agents (Identity, Offer, Guardrail) take priority. The Campaign and Recommendation Agents may be simplified to templates and popularity ranking. Voice notes are excluded. |
-| Sim-to-real bias | M | H | Use multiple real datasets, two simulator variants, sensitivity analysis and off-policy checks on the Open Bandit Dataset. |
-| Privacy incident | L | H | Salted hashing, high-precision linkage thresholds, encryption at rest, and deletion of logs after results are confirmed. |
+| Semester 2 workload (Feb–Jun) | H | M | Part-time pace until June; prioritise core artefacts (Identity, SafeCOD-TS, SV-Guard); simplify Campaign/Recommender to templates/popularity if needed. |
+| Meta/WhatsApp API delay | H | M | Apply Week 1; build mock adapters; fall back to sandbox or email-only pilot. |
+| Ethics delay past 28 Mar | M | H | Submit 10 Jan; shift pilot to 19 Jul–01 Aug; if unapproved by 18 Jul, drop pilot/local comments and evaluate on public code-mixed data + simulation. |
+| Low pilot traffic | M | M | Simulation and blinded study remain primary evidence; report pilot $N$ openly. |
+| Weak Singlish intent | M | M | Weak supervision, augmentation and confidence-gated LLM fallback. |
+| Sim-to-real bias | M | H | Multi-dataset calibration, linear + GBDT simulators, RTO sweeps and OBP off-policy checks. |
+| Privacy leakage | L | H | High-precision Splink thresholds, buyer confirmation, salted SHA-256 hashing and post-analysis log deletion. |
 
----
+# 9. Discussion
 
-# 6. Ethical, Legal and Safety Considerations
+## 9.1 Ethical, Legal and Safety Considerations
 
-**Ethics and consent.** Approval will be sought from the applicable Kingston University/ESOFT research ethics committee (to be confirmed with the supervisor). The application will be submitted by 3 January 2027, with approval targeted for 28 February. No live webhooks, modo.lk order data or local comments will be used before approval. Pilot customers will be told that they are talking to an AI assistant and can switch to a human at any time. Human raters and annotators will give informed consent.
+**Ethics and consent.** Ethics approval will be sought from the Kingston University / ESOFT Research Ethics Committee (confirmed with the supervisor) by 10 January 2027 (target: 28 March 2027). No live webhooks, `modo.lk` orders or comments will be accessed beforehand. Pilot buyers receive clear AI disclosure with instant human handoff; annotators and raters give informed consent.
 
-**Conflict of interest.** The author owns and operates modo.lk and is therefore both the researcher and a commercial beneficiary of the results. This will be declared in the ethics application and in the dissertation. To limit bias: (1) the Shadow Mode approver and the human raters will be people other than the author (modo.lk staff or independent reviewers); (2) customer data will be used for research only in pseudonymised form under the approved protocol, kept separate from normal business operations; (3) pilot metrics will be computed by a script fixed before the pilot starts; and (4) null or negative results will be reported in full.
+**Conflict of interest (COI).** Ownership of `modo.lk` creates a commercial COI, formally declared in the ethics form and dissertation. Mitigations: (1) independent reviewers or `modo.lk` staff (not the author) perform Shadow Mode approvals and blinded ratings; (2) research logs are pseudonymised and isolated from business operations; (3) pilot metrics run via a pre-locked script; and (4) null or negative findings are reported in full.
 
-**Data protection.** Sri Lanka's Personal Data Protection Act, No. 9 of 2022, as amended by Act No. 22 of 2025, is commenced in phases. Gazette No. 2498/16 brings Sections 2 and 3 and Parts I and III (processing principles and controller and processor obligations) into force on **1 January 2027**, while Parts II, IV and VII await later orders (Government of Sri Lanka, 2026). The design nevertheless follows the whole Act:
+**Sri Lanka PDPA compliance.** Sri Lanka's Personal Data Protection Act No. 9 of 2022, amended by Act No. 22 of 2025, commences in phases: Extraordinary Gazette No. 2498/16 brings Sections 2–3, Part I and Part III into effect on 1 January 2027, while Parts II, IV and VII await later orders (Parliament of Sri Lanka, 2022, 2025; Government of Sri Lanka, 2026). The system complies prospectively with the full Act via a lightweight Data Protection Impact Assessment (DPIA): data minimisation, opt-in outreach with immediate opt-out, access/erasure support, profiling disclosure in `modo.lk`'s privacy notice, buyer-confirmed linkage and deletion of salted SHA-256 logs post-verification.
 
-* **Data minimisation.** Only fields needed for orders and linkage are collected.
-* **Outreach.** Promotions are sent only to buyers who initiated contact or opted in, with an immediate opt-out. This anticipates Part IV.
-* **Data-subject rights.** Unified records allow access, correction and erasure, anticipating Part II.
-* **Profiling disclosure.** Cross-channel linkage is a form of profiling, so it will be disclosed in modo.lk's privacy notice.
-* **Safe linkage.** A high-precision threshold and in-chat confirmation prevent one person's history from being shown to another.
-* **Research logs.** Logs are pseudonymised with salted SHA-256 and deleted after the result is confirmed.
-
-**Platform and licences.** The system uses only official Meta and WhatsApp APIs and follows WhatsApp's 24-hour service window and template rules. Datasets are used under their licences and cited, with versions and checksums recorded.
-
-**Fairness and commercial safety.** Persuasive copy may only reference verified stock and real promotions, with no artificial scarcity. Gender, ethnicity, religion and delivery district are excluded from the bandit and from the delivery-success model. Starbucks demographic fields are used only for simulator structure. Discounts will be audited across new and returning customers, channels and districts. The work follows the BCS Code of Conduct (BCS, 2022), and any generative AI used for editing will be declared under university academic integrity rules.
-
----
+**Consumer protection, fairness and conduct.** Aligned with Sri Lanka's Consumer Affairs Authority Act No. 9 of 2003—Sections 30, 31 and 10 (Parliament of Sri Lanka, 2003)—SV-Guard verifies extracted price/stock claims against live database snapshots, bans artificial scarcity and includes a Streamlit operator kill-switch. Gender, ethnicity, religion and delivery district are excluded from SafeCOD-TS, with post-hoc equity audits. Official Meta/WhatsApp APIs (24-hour window) and dataset licences are observed. Work follows the BCS Code of Conduct (BCS, 2022), with any AI language editing declared under university rules.
 
 # References
 
 Agrawal, S. and Goyal, N. (2013) 'Thompson sampling for contextual bandits with linear payoffs', *Proceedings of the 30th International Conference on Machine Learning (ICML)*, PMLR 28(3), pp. 127–135.
+
+Amani, S., Alizadeh, M. and Thrampoulidis, C. (2019) 'Linear stochastic bandits under safety constraints', *Advances in Neural Information Processing Systems 32 (NeurIPS)*, pp. 9256–9266.
 
 Aratchige, R.M. and Ilmini, W.M.K.S. (2025) 'LLMs working in harmony: a survey on the technological aspects of building effective LLM-based multi agent systems', *arXiv preprint* arXiv:2504.01963.
 
@@ -272,7 +375,7 @@ Bitext (2023) *Bitext customer support LLM chatbot training dataset*. Hugging Fa
 
 Chapelle, O. and Li, L. (2011) 'An empirical evaluation of Thompson sampling', *Advances in Neural Information Processing Systems 24 (NeurIPS)*, pp. 2249–2257.
 
-Chathuranga, S. and Ranathunga, S. (2021) 'Classification of code-mixed text using capsule networks', *Proceedings of the International Conference on Recent Advances in Natural Language Processing (RANLP 2021)*. Available at: https://aclanthology.org/2021.ranlp-1.30 (Accessed: 5 December 2026).
+Chathuranga, S. and Ranathunga, S. (2021) 'Classification of code-mixed text using capsule networks', *Proceedings of the International Conference on Recent Advances in Natural Language Processing (RANLP 2021)*, pp. 256–263.
 
 Chen, D. (2019) *Online Retail II* [Dataset]. UCI Machine Learning Repository. doi:10.24432/C5CG6D.
 
@@ -308,7 +411,7 @@ Jannach, D., Manzoor, A., Cai, W. and Chen, L. (2021) 'A survey on conversationa
 
 Kane, A. (2025) *pgvector: open-source vector similarity search for Postgres*. Available at: https://github.com/pgvector/pgvector (Accessed: 5 December 2026).
 
-Kazerouni, A., Ghavamzadeh, M., Abbasi-Yadkori, Y. and Van Roy, B. (2017) 'Conservative contextual linear bandits', *Advances in Neural Information Processing Systems 30 (NeurIPS)*.
+Kazerouni, A., Ghavamzadeh, M., Abbasi-Yadkori, Y. and Van Roy, B. (2017) 'Conservative contextual linear bandits', *Advances in Neural Information Processing Systems 30 (NeurIPS)*, pp. 3910–3919.
 
 Kim, T., Lee, J., Yoon, S., Kim, S. and Lee, D. (2025) 'Towards personalized conversational sales agents: contextual user profiling for strategic action', *arXiv preprint* arXiv:2504.08754.
 
@@ -330,6 +433,8 @@ Ministry of Justice (2024) *Splink: fast, accurate and scalable probabilistic da
 
 Neslin, S.A. (2022) 'The omnichannel continuum: integrating online and offline channels along the customer journey', *Journal of Retailing*, 98(1), pp. 111–132.
 
+Parliament of Sri Lanka (2003) *Consumer Affairs Authority Act, No. 9 of 2003*. Colombo: Government Publications Bureau.
+
 Parliament of Sri Lanka (2022) *Personal Data Protection Act, No. 9 of 2022*. Colombo: Government Publications Bureau.
 
 Parliament of Sri Lanka (2025) *Personal Data Protection (Amendment) Act, No. 22 of 2025*. Colombo: Government Publications Bureau.
@@ -342,7 +447,7 @@ Quan, Y., Li, X. and Chen, Y. (2025) 'CRMAgent: a multi-agent LLM system for e-c
 
 Rasaputhra, S., Peiris, V., Magallagoda, R., Panditasekara, C., Wisenthige, K. and Jayasuriya, N. (2024) 'Do technological, environmental and entrepreneurial factors affect social commerce adoption?', *Journal of Small Business and Enterprise Development*, 31(4), pp. 764–785. doi:10.1108/JSBED-09-2023-0420.
 
-Rathnayake, H., Sumanapala, J., Rukshani, R. and Ranathunga, S. (2022) 'Adapter-based fine-tuning of pre-trained multilingual language models for code-mixed and code-switched text classification', *Knowledge and Information Systems*. doi:10.1007/s10115-022-01698-1.
+Rathnayake, H., Sumanapala, J., Rukshani, R. and Ranathunga, S. (2022) 'Adapter-based fine-tuning of pre-trained multilingual language models for code-mixed and code-switched text classification', *Knowledge and Information Systems*, 64, pp. 2639–2662. doi:10.1007/s10115-022-01698-1.
 
 Rebedea, T., Dinu, R., Sreedhar, M., Parisien, C. and Cohen, J. (2023) 'NeMo Guardrails: a toolkit for controllable and safe LLM applications with programmable rails', *Proceedings of EMNLP 2023: System Demonstrations*, pp. 431–445.
 
@@ -352,13 +457,15 @@ Saito, Y., Aihara, S., Matsutani, M. and Narita, Y. (2021) 'Open bandit dataset 
 
 Sharma, A. and Shafiq, M.O. (2022) 'A comprehensive artificial intelligence based user intention assessment model from online reviews and social media', *Applied Artificial Intelligence*, 36(1), Article 2014193. doi:10.1080/08839514.2021.2014193.
 
-Smith, I. and Thayasivam, U. (2019) 'Language detection in Sinhala-English code-mixed data', *Proceedings of the International Conference on Asian Language Processing (IALP 2019)*.
+Smith, I. and Thayasivam, U. (2019) 'Language detection in Sinhala-English code-mixed data', *Proceedings of the International Conference on Asian Language Processing (IALP 2019)*, pp. 228–233.
 
 Tran, K.-T. *et al.* (2025) 'Multi-agent collaboration mechanisms: a survey of LLMs', *arXiv preprint* arXiv:2501.06322.
 
 Udacity (2018) *Starbucks capstone challenge dataset (simulated)*. Udacity Data Scientist Nanodegree.
 
 Verhoef, P.C., Kannan, P.K. and Inman, J.J. (2015) 'From multi-channel retailing to omni-channel retailing: introduction to the special issue on multi-channel retailing', *Journal of Retailing*, 91(2), pp. 174–181.
+
+Vernade, C., Carpentier, A., Lattimore, T., Zappella, G., Ermis, B. and Brückner, M. (2020) 'Linear bandits with stochastic delayed feedback', *Proceedings of the 37th International Conference on Machine Learning (ICML)*, PMLR 119, pp. 9712–9721.
 
 Wang, Y. *et al.* (2023) 'RecMind: large language model powered agent for recommendation', *arXiv preprint* arXiv:2308.14296.
 
@@ -371,3 +478,9 @@ Yan, B. *et al.* (2025) 'Beyond self-talk: a communication-centric survey of LLM
 Yao, S. *et al.* (2023) 'ReAct: synergizing reasoning and acting in language models', *International Conference on Learning Representations (ICLR)*.
 
 Zhang, J.S., Howson, B., Savva, P. and Loh, E. (2024) 'DISCO: an end-to-end bandit framework for personalised discount allocation', *Machine Learning and Knowledge Discovery in Databases (ECML PKDD 2024)*. Cham: Springer, pp. 33–49. doi:10.1007/978-3-031-70381-2_3.
+
+Zhou, Z., Xu, R. and Blanchet, J. (2019) 'Learning in generalized linear contextual bandits with stochastic delays', *Advances in Neural Information Processing Systems 32 (NeurIPS)*, pp. 5197–5208.
+
+# Appendices
+
+**Appendix A — Project Registration Form.** The signed CI7000 Project Registration Form is submitted with this proposal as a separate PDF.
